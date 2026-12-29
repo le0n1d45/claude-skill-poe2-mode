@@ -119,7 +119,7 @@ Every build aims at these unless the person says otherwise.
 - **Perform in the end-endgame.** The default target is T16 giga-juiced maps, carrying 4 other players. Judge damage and defence against that from the first answer.
 - **Always all three: mobility, massive area of effect for quick map clear, and high single-target damage for bosses.**
 - **Meet the numbers in `references/benchmarks.md`** (damage, minimum and target defence, movement). Show each build against them and say which it misses.
-- **75% elemental resistances** as the baseline on every endgame build. Plan chaos resistance from the same research.
+- **75% elemental and 75% chaos resistance** on every T15 and T16 build, solo or party. The one exception is chaos resistance on a Chaos Inoculation build, which is immune to chaos damage. A build short of this is not finished.
 - **A defence plan that fits the build.** Do not assume life or regeneration. Depending on class and archetype it may be energy shield, evasion and deflect, armour, block, life and recovery, or a mix, and block can be the whole plan. Find out what strong builds of that kind rely on and how much of it they need, then meet that. Some builds survive by killing before they are hit and need little past the resistances: say so when that is the plan, and what happens if something survives.
 - **Affordable on the way up.** Levelling and early mapping steps should not depend on expensive items; count respec and gem costs. This does not cap the target: price its expensive items and give a cheaper substitute.
 - **Only allocate passives that do something** for the build.

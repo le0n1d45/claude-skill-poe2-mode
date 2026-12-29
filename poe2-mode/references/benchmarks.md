@@ -35,7 +35,7 @@ Game-file base life: Arbiter of Ash 147k (level 74), Arbiter of Divinity 246k (7
 | | Minimum (solo T16) | Target (party, juiced) |
 | --- | --- | --- |
 | Elemental resistances | 75% | 75% or higher max resistance |
-| Chaos resistance | 30% | 60%+ (chaos hits energy shield twice as hard) |
+| Chaos resistance | 75% (not needed with Chaos Inoculation) | 75% (not needed with Chaos Inoculation) |
 | Effective health pool | 15k | 30k+ |
 | Life + energy shield | 3k | 5k+ |
 | Max hit, physical | 5k | 8k+ |
@@ -50,7 +50,7 @@ Then the layer the build is built on; meet its target as well:
 | Block | maximum block chance (50% base, can be raised, hard cap 90%) |
 | Armour or life | judge by physical max hit and recovery; measure a current top build |
 
-Seen on poe.ninja level 95 characters: 4.1k ES, 64% evade, 45% deflect, 38k EHP; and 6.5k ES, 72% evade, 56% deflect, 71k EHP. A published Eclipse dagger Assassin: 24k EHP, 3.5k ES, 60% evade, 22% deflect, 5k physical max hit, about 420k ambush DPS, which meets the solo floor and is far short of the carry bar.
+Seen on poe.ninja level 95 characters: 4.1k ES, 64% evade, 45% deflect, 38k EHP; and 6.5k ES, 72% evade, 56% deflect, 71k EHP. Both of those are at 1 life (Chaos Inoculation), so their low chaos resistance does not count against the bar. A published Eclipse dagger Assassin: 39% chaos resistance (fails the bar), 24k EHP, 3.5k ES, 60% evade, 22% deflect, 5k physical max hit, about 420k ambush DPS, which meets the solo floor and is far short of the carry bar.
 
 A build that relies on killing first may sit at the minimum. Say so.
 
