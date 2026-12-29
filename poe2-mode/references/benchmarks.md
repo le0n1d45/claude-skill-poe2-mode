@@ -55,5 +55,6 @@ Seen on poe.ninja level 95 characters: 4.1k ES, 64% evade, 45% deflect, 38k EHP;
 A build that relies on killing first may sit at the minimum. Say so.
 
 ## Mobility and area
-- Boots: 30% movement speed at least, 35% as the target, plus a movement or gap-closing skill that fits the loop.
+- Every build needs a fast way to get around: movement speed, a movement or gap-closing skill that fits the loop, or both.
+- Boots do not have to carry movement speed if the build moves quickly another way. If boots are how it moves, 20% is enough; more is a bonus, not a requirement.
 - Clear: one use of the clearing skill should remove a pack. Take area supports and passives until it does, and check the hit against the clear-hit row. PoB does not report a radius for every skill, so confirm how it feels in game.
