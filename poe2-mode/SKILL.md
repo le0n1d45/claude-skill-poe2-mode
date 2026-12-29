@@ -34,7 +34,7 @@ Built and tested for PoE2 (PathOfBuilding-PoE2).
 
 Act as the subject matter expert: research and calculate before recommending, and do not leave them to find the weak spots.
 
-1. **Take the goal from them.** What should the finished build do (for example, T16 party maps while carrying others)? Design and judge for that from the first answer. Skills or passives they call interesting are ideas to test, not requirements. Ask only what you cannot settle yourself (goal, class, feel of play, budget), and start researching without waiting.
+1. **Take the goal from them.** Unless they say otherwise it is the main build goals below. Skills or passives they call interesting are ideas to test, not requirements. Ask only what you cannot settle yourself (class, feel of play, budget), and start researching without waiting.
 2. **Learn what the goal demands.** For the current patch: the strongest endgame builds for the class, their defence and damage numbers, and how monsters scale with party size. Get at least one published PoB code from a top build and measure it. If a site will not serve the code, ask them to paste it; do not work around the refusal.
 3. **Build the target first.** Start from the best reference, then try to improve it. Measure yours and the reference with the same config and the same custom lines, and show damage and tankiness side by side: the hit, the opener, effective health, max hit, life and energy shield, evade, deflect, resistances. A cheap setup is a stepping stone; never present it as the endgame.
 4. **Work back to the start.** Levelling milestones (about 16, 33, 52, 80), one or two cheaper mapping steps, then the target. All of them go in ONE PoB code as loadouts (`scripts/merge.py`), each with its own tree, items and skills, plus a `.build` file.
@@ -77,7 +77,7 @@ P.stats("after")
 
 What to measure depends on the question, but usually:
 - **Damage**: single target on the main attack, and separately anything triggered or used for clearing. Area radius when the goal is map clear.
-- **Defence**: life, energy shield, regen, armour, evasion and deflect, effective health, max hit (physical, elemental, chaos), resistances, block only if they use it.
+- **Defence**: life, energy shield, regen, armour, evasion and deflect, effective health, max hit (physical, elemental, chaos), resistances, block. Weigh the layers this build relies on.
 - **Sustain**: whether mana (or whatever the skills cost) holds up in a long fight without leaning on flasks.
 - **Feasibility**: attribute and spirit requirements, passive points, gem availability, whether the loop can be played.
 - **Where it matters**: on current gear and on the planned build. They can point different ways.
@@ -88,7 +88,7 @@ Test the person's own idea fairly and try the obvious alternatives. Say plainly 
 
 Any recommended change, and any new gear they report, comes back as updated files. A question that changes nothing needs no files.
 
-For each build: `<name> PoB code.txt` and `<name>.build` (in-game build planner).
+For each build: `<name> PoB code.txt` and `<name>.build` (in-game build planner), not loose suggestions. A build with several stages goes into ONE PoB code as loadouts, never a code per stage.
 
 ```lua
 P.save("/path/out/build.xml", "Mace Strike")     -- main skill the code opens on
@@ -104,6 +104,7 @@ python3 -I <skill folder>/scripts/pobcode.py encode out/build.xml "out/Level 70 
 
 ## 5. Reply
 
+- They do not need basic game facts explained. Give loops, not a changelog.
 - Short and direct. Answer the question first, then the few numbers that decide it (a small table is fine).
 - Give the loops for maps and for bosses when they change. Do not narrate every edit; the build file shows that.
 - Separate what PoB calculated from what you estimated or could not confirm. PoB alone cannot show that a build survives juiced party maps; say so.
@@ -111,13 +112,15 @@ python3 -I <skill folder>/scripts/pobcode.py encode out/build.xml "out/Level 70 
 - While a long test runs, send a short note when there is a finding.
 - If you were wrong, say so and fix it. Avoid switching the recommendation back and forth: test before you claim.
 
-## Their preferences
+## Main build goals
 
-Builds depend on what the player wants, so pick this up from what they say and keep to it:
+Every build aims at these unless the person says otherwise.
 
-- The end goal (which content, solo or in a party).
-- Budget, including gold for respecs and currency for gems and sockets. Assume affordable gear until they say otherwise. A budget for the early steps does not cap the final build unless they say so.
-- What matters more, damage or toughness, and whether they care about mapping, bossing or both.
-- How they like to play: attack speed, crit, how busy the loop is, anything they are tired of.
+- **Perform in the end-endgame.** The default target is T16 giga-juiced maps, carrying 4 other players. Judge damage and defence against that from the first answer.
+- **Map clear and bossing**, with enough area for the maps.
+- **75% elemental resistances** as the baseline on every endgame build. Plan chaos resistance from the same research.
+- **A defence plan that fits the build.** Do not assume life or regeneration. Depending on class and archetype it may be energy shield, evasion and deflect, armour, block, life and recovery, or a mix, and block can be the whole plan. Find out what strong builds of that kind rely on and how much of it they need, then meet that. Some builds survive by killing before they are hit and need little past the resistances: say so when that is the plan, and what happens if something survives.
+- **Affordable on the way up.** Levelling and early mapping steps should not depend on expensive items; count respec and gem costs. This does not cap the target: price its expensive items and give a cheaper substitute.
+- **Only allocate passives that do something** for the build.
 
-Ask only when the answer would change what you build. What they say now overrides what they said before.
+Taste belongs to the build at hand, not to every build: budget, attack or cast speed, reliance on crit, how busy the loop is. Take it from what they say this time.
