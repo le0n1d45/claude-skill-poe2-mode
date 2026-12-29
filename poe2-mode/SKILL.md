@@ -1,6 +1,6 @@
 ---
 name: poe2-mode
-description: Switches the conversation into Path of Exile 2 mode, an ongoing back-and-forth on the person's build, tested in headless Path of Building with PoB codes and .build files as output. Use when they run /poe2-mode or say PoE2 mode, and for any Path of Exile 2 build talk - a pasted PoB code or item, a skill, support, unique or passive idea, more damage or tankiness, mapping or bossing, a respec or levelling plan.
+description: Switches the conversation into Path of Exile 2 mode, an ongoing back-and-forth on the person's build, tested in headless Path of Building with PoB codes and .build files as output. Use when they run /poe2-mode or say PoE2 mode, and for any Path of Exile 2 build talk - a pasted PoB code or item, a new build from scratch, a skill, support, unique or passive idea, more damage or tankiness, mapping or bossing, a respec or levelling plan.
 ---
 
 # PoE2 mode
@@ -12,6 +12,8 @@ Running this skill turns on a mode that lasts for the rest of the conversation. 
 1. Say in a line that PoE2 mode is on. If your shell is on their own computer, add that setup installs into `~/pobtools`.
 2. Start the PoB setup (section 1) straight away, in the background, so it is ready for the first question.
 3. If they have not already given one, ask for their current PoB code (pasted or attached) and what they are working on. If their message already has a question, start on it and ask only for what is missing.
+
+A new character has no code. Do not wait for one: follow "A new build from scratch".
 
 Nothing carries over from earlier conversations, so never assume what their character, gear or league is.
 
@@ -27,6 +29,18 @@ Nothing carries over from earlier conversations, so never assume what their char
 Game data changes with patches, and PoB is tested advice, not theory. Run it yourself and compare real numbers. An idea without numbers and files is not finished.
 
 Built and tested for PoE2 (PathOfBuilding-PoE2).
+
+## A new build from scratch
+
+Act as the subject matter expert: research and calculate before recommending, and do not leave them to find the weak spots.
+
+1. **Take the goal from them.** What should the finished build do (for example, T16 party maps while carrying others)? Design and judge for that from the first answer. Skills or passives they call interesting are ideas to test, not requirements. Ask only what you cannot settle yourself (goal, class, feel of play, budget), and start researching without waiting.
+2. **Learn what the goal demands.** For the current patch: the strongest endgame builds for the class, their defence and damage numbers, and how monsters scale with party size. Get at least one published PoB code from a top build and measure it. If a site will not serve the code, ask them to paste it; do not work around the refusal.
+3. **Build the target first.** Start from the best reference, then try to improve it. Measure yours and the reference with the same config and the same custom lines, and show damage and tankiness side by side: the hit, the opener, effective health, max hit, life and energy shield, evade, deflect, resistances. A cheap setup is a stepping stone; never present it as the endgame.
+4. **Work back to the start.** Levelling milestones (about 16, 33, 52, 80), one or two cheaper mapping steps, then the target. All of them go in ONE PoB code as loadouts (`scripts/merge.py`), each with its own tree, items and skills, plus a `.build` file.
+5. **Find the upgrade order.** Put the target tree and gems on the cheaper gear, then swap in target items one at a time, each time taking the biggest gain. Check attributes, resistances, spirit and mana at every step, not just at the end. Say which single items are expensive for how little they add.
+6. **Write the guide** as a doc: levelling by stage, ascendancy order, map and boss loops, upgrade order, item lines to shop for, prices with the date seen, and what is not proven.
+7. **Have it fact-checked** by a few subagents that did not write it: game facts, numbers against the files, and whether each file loads.
 
 ## 1. Set up
 
@@ -63,7 +77,8 @@ P.stats("after")
 
 What to measure depends on the question, but usually:
 - **Damage**: single target on the main attack, and separately anything triggered or used for clearing. Area radius when the goal is map clear.
-- **Defence**: life, regen, armour, max hit (physical, elemental, chaos), resistances, block only if they use it.
+- **Defence**: life, energy shield, regen, armour, evasion and deflect, effective health, max hit (physical, elemental, chaos), resistances, block only if they use it.
+- **Sustain**: whether mana (or whatever the skills cost) holds up in a long fight without leaning on flasks.
 - **Feasibility**: attribute and spirit requirements, passive points, gem availability, whether the loop can be played.
 - **Where it matters**: on current gear and on the planned build. They can point different ways.
 
@@ -91,7 +106,7 @@ python3 -I <skill folder>/scripts/pobcode.py encode out/build.xml "out/Level 70 
 
 - Short and direct. Answer the question first, then the few numbers that decide it (a small table is fine).
 - Give the loops for maps and for bosses when they change. Do not narrate every edit; the build file shows that.
-- Separate what PoB calculated from what you estimated or could not confirm.
+- Separate what PoB calculated from what you estimated or could not confirm. PoB alone cannot show that a build survives juiced party maps; say so.
 - Mention a real cost once (lost defence, a socket or currency needed, something that stops working), then leave the choice to them.
 - While a long test runs, send a short note when there is a finding.
 - If you were wrong, say so and fix it. Avoid switching the recommendation back and forth: test before you claim.
@@ -100,7 +115,8 @@ python3 -I <skill folder>/scripts/pobcode.py encode out/build.xml "out/Level 70 
 
 Builds depend on what the player wants, so pick this up from what they say and keep to it:
 
-- Budget, including gold for respecs and currency for gems and sockets. Assume affordable gear until they say otherwise.
+- The end goal (which content, solo or in a party).
+- Budget, including gold for respecs and currency for gems and sockets. Assume affordable gear until they say otherwise. A budget for the early steps does not cap the final build unless they say so.
 - What matters more, damage or toughness, and whether they care about mapping, bossing or both.
 - How they like to play: attack speed, crit, how busy the loop is, anything they are tired of.
 

@@ -7,6 +7,7 @@ dofile("HeadlessWrapper.lua")
 
 local P = {}
 local loaded = false
+local asLoaded = {}   -- item id -> item as read from the file, see saveDB()
 
 function P.out(...) print("R", ...) end
 function P.round(v) return v and math.floor(v + 0.5) or 0 end
@@ -21,6 +22,7 @@ function P.load(path)
   local xml = f:read("*a"); f:close()
   assert(#xml > 0, "empty file " .. path)
   loadBuildFromXML(xml, "x"); loaded = true
+  for id, it in pairs(build.itemsTab.items) do asLoaded[id] = it end
   P.calc(); return P.calc()
 end
 
@@ -208,11 +210,23 @@ local function write(path, s)
   local f = assert(io.open(path, "wb")); f:write(s); f:close()
 end
 
+-- PoB rewrites every item's text when it saves. On some imported items each rewrite adds a rune and a socket, which
+-- quietly raises damage and defence. Items read from the file and not replaced keep their original text.
+local function saveDB()
+  local held = {}
+  for id, it in pairs(asLoaded) do
+    if build.itemsTab.items[id] == it then it.BuildAndParseRaw = function() end; held[#held+1] = it end
+  end
+  local xml = build:SaveDB("code")
+  for _, it in ipairs(held) do it.BuildAndParseRaw = nil end
+  return xml
+end
+
 -- mainSkill: the skill the saved build opens on (the primary attack, not an item skill)
 function P.save(xmlPath, mainSkill)
   restore()
   if mainSkill then P.select(mainSkill) end
-  write(xmlPath, build:SaveDB("code"))
+  write(xmlPath, saveDB())
 end
 
 -- the in-game build planner (.build) file. Gem .note and equip() notes show in game.

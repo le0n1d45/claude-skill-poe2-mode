@@ -11,6 +11,9 @@ Each of these produced a wrong or useless answer, or nearly did. Read before the
 - **PoB's version matters, and updates can double count workarounds.** A line added by hand because PoB ignored an item mod gets counted twice once a new release reads the mod itself. Real case (Dec 2026, release 0.28): the "taken as Fire" lines added for Xoph's Blood turned a 10.4k physical max hit into 18.1k, with every other headline number unchanged. When you load an older build in a newer PoB, check each custom line: does the item's own line now parse? Remove the duplicate and compare with the numbers you gave before.
 - If the person's numbers differ from yours, ask which PoB version they use and pass that tag or commit to `setup.sh`.
 
+- **Saving can inflate imported items.** PoB rewrites item text on every save, and on some imported items each rewrite adds a rune and a socket. A top build re-saved twice read about 30% more effective health and 20% more damage. `P.save` keeps loaded items' original text; do not call `build:SaveDB` yourself. After any save, reload in a new process and check the numbers match.
+- Stages go into one code with `python3 -I scripts/merge.py OUT.xml [--main "Skill"] "Title=stage.xml" ...`. Then load it, `build:SyncLoadouts()`, `build:SetActiveLoadout(build:GetLoadoutByName("Title"))` and check each loadout gives the same numbers as its own file.
+
 ## Settings that change numbers (check before comparing)
 - Weapon set: PoB counts one set. A build with weapons in set II but saved as set 1 showed spirit reservations as unused. See `weaponSet()`.
 - War Banner and similar need their config box (`bannerPlanted`). Momentum needs `momentumDamage`. Consecrated Ground regen needs its box.
@@ -23,6 +26,12 @@ Each of these produced a wrong or useless answer, or nearly did. Read before the
 - Triggered skills are not in the main skill's DPS. Report them separately.
 - Hotfix changes can be missing from PoB's data for a while. Compare with patch notes.
 - Practicality: whether a slow skill can be landed, how fast a Glory or charge requirement fills, whether a combo can be executed, whether an interaction is bugged. Think about fall time, hit area and uptime, search for bug reports, and listen to what the person says it feels like in game. A skill that wins on paper and misses in play loses.
+
+## Shadow Assassin, ambush builds (PoB of December 2026, 1.0.1; recheck after updates)
+- PoB ignored both "Damage with Ambushing Skills" and the Darkness an ambush spends (2% more per point). Add them as custom lines from the allocated tree and the maximum Darkness, and add the same lines to any reference build before comparing.
+- Blade of Night and Final Strike hit with both weapons while PoB shows one. Blade of Night's ambushing numbers are stat set 2.
+- Shadow Assault's Shade dash is part 2 of the skill (`P.select("Shadow Assault",2,1)`); existing Shades repeat it. Shade copies of other ambushes are not counted.
+- For scale: a published Eclipse dagger Assassin at level 93 measured about 392k opener without Shades, 24k effective health and 60% evade. One example from one patch, not a standard: measure a current top build.
 
 ## Gear, gems and requirements
 - Measure on the gear they actually wear as well as on the planned gear. A placeholder rare with Dex or Int that they do not own made a levelling build unusable.

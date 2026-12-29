@@ -18,6 +18,8 @@ cp -r claude-skill-poe2-mode/poe2-mode ~/.claude/skills/
 
 Run `/poe2-mode` (or say "PoE2 mode"), paste your current PoB code and say what you want to change. Claude does not carry your character over between conversations, so paste a fresh code each time.
 
+It can also plan a new character from scratch: research what the end goal demands, build the endgame target, then work back through levelling stages. `scripts/merge.py` puts all stages into one PoB code as loadouts.
+
 ## Requirements
 
 - A place where Claude can run shell commands, with `git`, `make`, `gcc`, `python3` and access to github.com
@@ -29,7 +31,7 @@ On first use, `scripts/setup.sh` downloads Path of Building (latest by default),
 
 - Path of Building does not model everything (some buffs, triggered skills, bugs, whether a slow skill can actually be landed). Treat numbers as tested advice and tell Claude what you see in game.
 - A new PoB release can change numbers, and can double count custom modifiers added to cover something it used to miss.
-- So far it has been used on one character, a Warrior. Reports from other classes are welcome.
+- So far it has been used on a Warrior and a Shadow Assassin. Reports from other classes are welcome.
 
 ## Credits
 
