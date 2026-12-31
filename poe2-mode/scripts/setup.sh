@@ -36,6 +36,7 @@ fi
 cat > pobrun <<EOF
 #!/usr/bin/env bash
 S="\$(cd "\$(dirname "\$1")" && pwd)/\$(basename "\$1")"; shift
+export POB_CWD="\$PWD"   # where pobrun was called from, for scripts that take relative paths
 cd "$DIR/pob/src"
 export POB_LIB="$SKILL_SCRIPTS/pob.lua"
 LUA_CPATH="$DIR/?.so;;" exec timeout "\${POB_TIMEOUT:-500}" "$DIR/LuaJIT/src/luajit" "\$S" "\$@"

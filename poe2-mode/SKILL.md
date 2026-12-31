@@ -35,9 +35,11 @@ Built and tested for PoE2 (PathOfBuilding-PoE2).
 Act as the subject matter expert: research and calculate before recommending, and do not leave them to find the weak spots.
 
 1. **Take the goal from them.** Unless they say otherwise it is the main build goals below. Skills or passives they call interesting are ideas to test, not requirements. Ask only what you cannot settle yourself (class, feel of play, budget), and start researching without waiting.
+   - When they name the thing to build around (a defence, a unique, an interaction), that part is fixed and the rest is open. Damage can come from any class or ascendancy: attacks, skills granted by items, triggers, thorns, minions, totems, traps. Weapon and class do not have to match what the idea first suggests. Measure several unlike engines on a real tree before settling, and do not say it cannot be done until you have.
+   - Do not stop at the first thing that works. A deep search is worth the wait; send short notes on what it finds.
 2. **Learn what the goal demands.** For the current patch: the strongest endgame builds for the class, their defence and damage numbers, and how monsters scale with party size. Get at least one published PoB code from a top build and measure it. If a site will not serve the code, ask them to paste it; do not work around the refusal.
 3. **Build the target first.** Check it against `references/benchmarks.md`, and refresh that file if the patch has changed. Start from the best reference, then try to improve it. Measure yours and the reference with the same config and the same custom lines, and show damage and tankiness side by side: the hit, the opener, effective health, max hit, life and energy shield, evade, deflect, resistances. A cheap setup is a stepping stone; never present it as the endgame.
-4. **Work back to the start.** Levelling milestones (about 16, 33, 52, 80), one or two cheaper mapping steps, then the target. All of them go in ONE PoB code as loadouts (`scripts/merge.py`), each with its own tree, items and skills, plus a `.build` file.
+4. **Work back to the start**, unless they want the endgame only. Levelling milestones (about 16, 33, 52, 80), one or two cheaper mapping steps, then the target. All of them go in ONE PoB code as loadouts (`scripts/merge.py`), each with its own tree, items and skills, plus a `.build` file. Optimise every stage's tree, not just the last, and measure each: around level 80 is where thin damage and missing chaos resistance stop someone mapping.
 5. **Find the upgrade order.** Put the target tree and gems on the cheaper gear, then swap in target items one at a time, each time taking the biggest gain. Check attributes, resistances, spirit and mana at every step, not just at the end. Say which single items are expensive for how little they add.
 6. **Write the guide** as a doc: levelling by stage, ascendancy order, map and boss loops, upgrade order, item lines to shop for, prices with the date seen, and what is not proven.
 7. **Have it fact-checked** by a few subagents that did not write it: game facts, numbers against the files, and whether each file loads.
@@ -75,6 +77,20 @@ P.stats("after")
 
 `scripts/pob.lua` documents the rest: skills and supports, skill parts and stat sets, config, extra modifiers, nearby passives, saving and export.
 
+Three searches do the slow comparisons (`scripts/search.lua`):
+
+```lua
+P.bestSupports("Mace Strike", 5, { skip = { ["Deliberation"] = true } })  -- ranked, with what each one requires
+P.removeTests()                                                          -- what each notable and ascendancy point is worth
+P.growTree(P.scorer{ floors = { TotalEHP = 15000 } }, { small = { "attack damage" } })
+```
+
+They only see what PoB calculates. Read what each suggested support needs, and put the build's own mechanic into the score, or the search will trade it for damage.
+
+Read `references/game-rules.md` before recommending defences, keystones, supports or target gear.
+
+Prices: look up anything unusual before it goes into a recommendation, say the date, and check it against their budget. A single rune can cost more than the rest of the build.
+
 What to measure depends on the question, but usually:
 - **Damage**: single target on the main attack, and separately anything triggered or used for clearing. Area radius when the goal is map clear.
 - **Defence**: life, energy shield, regen, armour, evasion and deflect, effective health, max hit (physical, elemental, chaos), resistances, block. Weigh the layers this build relies on.
@@ -99,8 +115,16 @@ python3 -I <skill folder>/scripts/pobcode.py encode out/build.xml "out/Level 70 
 ```
 
 - The planner description and the PoB Notes tab carry the play loops (maps and bosses), support order by importance, and what is target gear. Update text that the change made stale.
-- A variant the person may want alongside (mapping vs bossing, levelling vs endgame) gets its own name. A revision keeps the same file name.
-- Before sending: diff old and new `.build` (`pobcode.py diff`) and confirm that only the intended things changed; reload the new XML in a fresh process and recheck the key numbers; confirm requirements and spirit are met and no file is empty.
+- A variant the person may want alongside (mapping vs bossing, levelling vs endgame) gets its own name. A revision keeps the same file name. Keep the `.build` files few and plainly named, and remove ones a change has made redundant.
+
+### Before sending
+
+PoB accepts items and trees the game would not, so a good number is not proof of a real build.
+
+1. `~/pobtools/pobrun <skill folder>/scripts/check.lua out/build.xml` shows nothing ILLEGAL in any loadout. Read every CHECK line, price what is under PRICE, and tell them which numbers rest on the ASSUMED lines.
+2. Everything they asked for is really there: confirm it in the saved files, in every loadout they apply to. If you took a gem, node or item out, something else took its place.
+3. Reload the new XML in a fresh process and recheck the key numbers; diff old and new `.build` (`pobcode.py diff`) so that only intended things changed; no file is empty.
+4. Every copy moves together: PoB code, `.build`, guide, and any copy saved to their drive.
 
 ## 5. Reply
 
@@ -122,6 +146,7 @@ Every build aims at these unless the person says otherwise.
 - **75% elemental and 75% chaos resistance** on every T15 and T16 build, solo or party. The one exception is chaos resistance on a Chaos Inoculation build, which is immune to chaos damage. A build short of this is not finished.
 - **A defence plan that fits the build.** Do not assume life or regeneration. Depending on class and archetype it may be energy shield, evasion and deflect, armour, block, life and recovery, or a mix, and block can be the whole plan. Find out what strong builds of that kind rely on and how much of it they need, then meet that. Some builds survive by killing before they are hit and need little past the resistances: say so when that is the plan, and what happens if something survives.
 - **Affordable on the way up.** Levelling and early mapping steps should not depend on expensive items; count respec and gem costs. This does not cap the target: price its expensive items and give a cheaper substitute.
-- **Only allocate passives that do something** for the build.
+- **Nothing idle.** Every passive, support, rune and spirit gem does something for this build, and damage bonuses match the damage it actually deals. Know what each ascendancy point is worth before choosing it, and be ready to say why.
+- **Survives the hits it takes.** Life or energy shield is not enough on its own: ailments and stun matter too, especially with Chaos Inoculation.
 
 Taste belongs to the build at hand, not to every build: budget, attack or cast speed, reliance on crit, how busy the loop is. Take it from what they say this time.

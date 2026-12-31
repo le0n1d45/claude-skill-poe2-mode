@@ -33,7 +33,17 @@ function P.item(slot)
 end
 
 -- item text for equip(). mods/implicits are lists of mod lines, runes a list of rune names.
+-- Leave implicits out and the base's own are added (mid roll); pass {} for none. Granted skills are never added.
 function P.mk(rarity, name, base, runes, mods, implicits)
+  if not implicits then
+    implicits = {}
+    if rarity ~= "UNIQUE" then
+      local probe = new("Item"):Item("Rarity: NORMAL\n" .. base)
+      for line in tostring(probe.base and probe.base.implicit or ""):gmatch("[^\n]+") do
+        if not (line:find("Grants Skill") or line:find("{variant")) then implicits[#implicits+1] = (line:gsub("%b{}", "")) end
+      end
+    end
+  end
   local t = { "Rarity: " .. rarity }
   if rarity == "RARE" or rarity == "UNIQUE" then t[#t+1] = name end
   t[#t+1] = base; t[#t+1] = "Item Level: 82"; t[#t+1] = "Quality: 20"
@@ -42,8 +52,8 @@ function P.mk(rarity, name, base, runes, mods, implicits)
     t[#t+1] = "Sockets: " .. table.concat(s, " ")
     for _, r in ipairs(runes) do t[#t+1] = "Rune: " .. r end
   end
-  t[#t+1] = "Implicits: " .. (implicits and #implicits or 0)
-  for _, l in ipairs(implicits or {}) do t[#t+1] = l end
+  t[#t+1] = "Implicits: " .. #implicits
+  for _, l in ipairs(implicits) do t[#t+1] = l end
   for _, l in ipairs(mods or {}) do t[#t+1] = l end
   return table.concat(t, "\n")
 end
@@ -227,15 +237,21 @@ function P.save(xmlPath, mainSkill)
   restore()
   if mainSkill then P.select(mainSkill) end
   write(xmlPath, saveDB())
+  P.audit(xmlPath:match("[^/]*$"))   -- the loadout that is open; check.lua audits them all
 end
 
 -- the in-game build planner (.build) file. Gem .note and equip() notes show in game.
 function P.planner(path, name, description)
   restore()
   local E = require("Modules.BuildExportPoE2")
-  write(path, E.Export(build, { name = name, description = description, useGeneratedItemText = false },
+  -- generated item text: without it the planner file leaves out every slot that has no note
+  write(path, E.Export(build, { name = name, description = description, useGeneratedItemText = true },
     { specIndex = build.treeTab.activeSpec, skillSetId = build.skillsTab.activeSkillSetId,
       itemSetId = build.itemsTab.activeItemSetId }))
 end
+
+local here = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
+dofile(here .. "audit.lua")(P)    -- P.audit: what PoB accepts and the game does not
+dofile(here .. "search.lua")(P)   -- P.bestSupports, P.removeTests, P.scorer, P.growTree
 
 return P

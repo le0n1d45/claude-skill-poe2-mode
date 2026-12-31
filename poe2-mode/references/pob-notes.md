@@ -2,7 +2,29 @@
 
 Each of these produced a wrong or useless answer, or nearly did. Read before the first measurement.
 
+## PoB accepts builds the game does not
+It will take any line on any item, any number of copies of a limited rune, and more ascendancy points than exist,
+then print confident numbers. Real cases from one long session: a body armour with twice the mana it can roll, a staff with seven
+modifiers, a crit line that only exists for fire spells renamed to all spells, four prefixes on boots, ten
+ascendancy points, one core used in two items. Some of it reached the person as a shopping list.
+
+`scripts/check.lua` (and `P.audit`, which `P.save` runs) catches these. What it reads and does not:
+- ILLEGAL on gear you wrote is your mistake. ILLEGAL on the person's real gear means PoB's data is behind the
+  game: believe the item and say what PoB may be missing.
+- "needs a special source" is a CHECK, not a pass. Essences, alloys, desecration, bloodmarking and rune
+  influence each reach only some bases, and the checker does not know which. Confirm one before it goes in a
+  shopping list, or use an ordinary roll.
+- Items copied from other people's builds are often hand-edited. Audit them too.
+- It does not judge whether something can be found or bought, weapon set rules, or whether the loop can be played.
+- A multi-stage code has one character level, usually Auto. Put the level in the loadout title ("Maps 80",
+  "Level 33") so each stage is checked at its own level.
+
 ## Running PoB
+- **Re-equipping an item that grants a skill drops that skill's supports.** Set them again afterwards.
+- **Comparing anoints**: remove the current "Allocates" line first, or every other choice is measured on top of it.
+- **Converting a build to another element**: do not rename lines. Check the modifier exists for the new element.
+- **Rune names keep their apostrophes.** XML writes them as `&apos;` or `&#x27;`; unescape, never strip. PoB
+  silently ignores a rune it does not recognise when it rebuilds the item.
 - **One build load per process.** A second load silently keeps the first build. The helper refuses it; start a new process for each build. (This once led to a 0-byte save file.)
 - **Back up before overwriting** (`old/` folder), and write each new version from the backup so a rerun does not stack changes.
 - **Custom modifiers**: replacing them wipes lines the build relies on. Use `addMods`, which appends.
@@ -34,6 +56,8 @@ Each of these produced a wrong or useless answer, or nearly did. Read before the
 - For scale: a published Eclipse dagger Assassin at level 93 measured about 392k opener without Shades, 24k effective health and 60% evade. One example from one patch, not a standard: measure a current top build.
 
 ## Gear, gems and requirements
+- `P.mk` adds the base's own implicit when you give none. Gems added by the helper have no quality.
+- A tree or support search with no defence floors trades defence for damage without saying so.
 - Measure on the gear they actually wear as well as on the planned gear. A placeholder rare with Dex or Int that they do not own made a levelling build unusable.
 - Placeholder items are labelled TARGET, with realistic rolls for their budget.
 - Removing an item removes the skill it grants, along with that group's numbers.
